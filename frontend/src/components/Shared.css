@@ -1,0 +1,6 @@
+.card { background: white; border-radius: 16px; padding: 1.5rem; box-shadow: var(--card-shadow); }
+.card-title { font-size: 1.1rem; font-weight: 700; color: #1a1a2e; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem; }
+.loading { text-align: center; padding: 3rem; color: var(--gray); font-size: 1rem; }
+.error { text-align: center; padding: 2rem; color: var(--red); }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+@media (max-width: 768px) { .grid-2 { grid-template-columns: 1fr; } }

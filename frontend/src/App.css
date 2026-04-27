@@ -1,0 +1,18 @@
+.app { min-height: 100vh; display: flex; flex-direction: column; }
+
+.header { background: white; padding: 1rem 2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.header-inner { max-width: 1200px; margin: 0 auto; }
+.logo { display: flex; align-items: center; gap: 0.75rem; }
+.logo-icon { font-size: 1.8rem; color: var(--blue); }
+.logo h1 { font-size: 1.4rem; font-weight: 700; color: #1a1a2e; }
+.logo p { font-size: 0.8rem; color: var(--gray); }
+
+.tabs-wrapper { background: white; border-bottom: 1px solid #e9ecef; padding: 0 2rem; }
+.tabs { max-width: 1200px; margin: 0 auto; display: flex; gap: 0.5rem; padding: 0.75rem 0; }
+.tab { padding: 0.6rem 1.5rem; border: none; border-radius: 8px; cursor: pointer; font-size: 0.9rem; font-weight: 500; background: #f1f3f5; color: var(--gray); transition: all 0.2s; }
+.tab.active { background: var(--blue); color: white; }
+.tab:hover:not(.active) { background: var(--blue-light); color: var(--blue); }
+
+.main-content { flex: 1; max-width: 1200px; margin: 0 auto; width: 100%; padding: 2rem; }
+
+.footer { text-align: center; padding: 1.5rem; font-size: 0.8rem; color: var(--gray); background: white; border-top: 1px solid #e9ecef; margin-top: 2rem; }

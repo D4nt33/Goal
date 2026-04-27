@@ -1,0 +1,22 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #eef2f7;
+  color: #1a1a2e;
+}
+
+:root {
+  --blue: #4361ee;
+  --blue-light: #e8ecfd;
+  --red: #e63946;
+  --green: #2dc653;
+  --orange: #f4a261;
+  --gray: #6c757d;
+  --white: #ffffff;
+  --card-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
