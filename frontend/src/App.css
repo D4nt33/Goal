@@ -7,6 +7,22 @@
 .logo h1 { font-size: 1.4rem; font-weight: 700; color: #1a1a2e; }
 .logo p { font-size: 0.8rem; color: var(--gray); }
 
+.theme-toggle {
+  padding: 0.5rem 1.2rem;
+  border: 2px solid var(--border);
+  border-radius: 99px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: var(--bg-tab);
+  color: var(--text);
+  transition: all 0.2s;
+}
+.theme-toggle:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
 .tabs-wrapper { background: white; border-bottom: 1px solid #e9ecef; padding: 0 2rem; }
 .tabs { max-width: 1200px; margin: 0 auto; display: flex; gap: 0.5rem; padding: 0.75rem 0; }
 .tab { padding: 0.6rem 1.5rem; border: none; border-radius: 8px; cursor: pointer; font-size: 0.9rem; font-weight: 500; background: #f1f3f5; color: var(--gray); transition: all 0.2s; }

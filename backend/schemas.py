@@ -41,3 +41,12 @@ class FavoritoOut(BaseModel):
 
     class Config:
         from_attributes = True
+
+
+class BusquedaOut(BaseModel):
+    id: int
+    query: str
+    created_at: datetime
+
+    class Config:
+        from_attributes = True

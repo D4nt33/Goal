@@ -22,9 +22,12 @@ export default function App() {
   const toggleTheme = () => {
     const next = !dark
     setDark(next)
-    document.documentElement.setAttribute('data-theme', next ? 'dark' : 'light')
-    localStorage.setItem('theme', next ? 'dark' : 'light')
-  }
+    const theme = next ? 'dark' : 'light'
+  document.documentElement.setAttribute('data-theme', theme)
+  localStorage.setItem('theme', theme)
+  // Debug: verificar que se aplicó
+  console.log('Tema aplicado:', document.documentElement.getAttribute('data-theme'))
+}
 
   // Pantalla de carga inicial
   if (loading) return (

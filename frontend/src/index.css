@@ -1,22 +1,42 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
 body {
   font-family: 'Segoe UI', sans-serif;
-  background: #eef2f7;
-  color: #1a1a2e;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.3s ease, color 0.3s ease;
 }
 
+/* TEMA CLARO */
 :root {
+  --bg: #eef2f7;
+  --bg-card: #ffffff;
+  --bg-header: #ffffff;
+  --bg-tab: #f1f3f5;
+  --text: #1a1a2e;
+  --text-muted: #6c757d;
+  --border: #e9ecef;
   --blue: #4361ee;
   --blue-light: #e8ecfd;
   --red: #e63946;
   --green: #2dc653;
   --orange: #f4a261;
-  --gray: #6c757d;
-  --white: #ffffff;
   --card-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+/* TEMA OSCURO */
+[data-theme="dark"] {
+  --bg: #0f1117;
+  --bg-card: #1a1d27;
+  --bg-header: #13151f;
+  --bg-tab: #1e2130;
+  --text: #e8eaf0;
+  --text-muted: #8b92a5;
+  --border: #2a2d3e;
+  --blue: #6c8fff;
+  --blue-light: #1e2540;
+  --red: #ff5c67;
+  --green: #3ddc6a;
+  --orange: #ffb347;
+  --card-shadow: 0 2px 16px rgba(0,0,0,0.4);
 }

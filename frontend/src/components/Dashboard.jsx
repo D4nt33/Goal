@@ -9,6 +9,27 @@ export default function Dashboard() {
   const [standings, setStandings] = useState([])
   const [loading, setLoading] = useState(true)
 
+  // =====================================
+  // CARGAR DATOS
+  // =====================================
+  useEffect(() => {
+
+    axios.get('/api/standings')
+      .then(res => {
+
+        const teams =
+          res.data?.response?.[0]?.league?.standings?.[0] || []
+
+        setStandings(teams)
+        setLoading(false)
+
+      })
+      .catch(() => setLoading(false))
+
+  }, [])
+
+  
+  
   useEffect(() => {
     axios.get('/api/standings').then(res => {
       const teams = res.data?.response?.[0]?.league?.standings?.[0] || []

@@ -92,3 +92,56 @@ def remove_favorito(
     db.delete(fav)
     db.commit()
     return {"message": f"{fav.team_name} eliminado de favoritos"}
+
+# ── Búsquedas: guardar ────────────────────────────────
+@router.post("/busquedas")
+def add_busqueda(
+    data: dict,
+    current_user: models.User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    query = data.get("query", "").strip()
+    if not query:
+        raise HTTPException(status_code=400, detail="La búsqueda no puede estar vacía")
+
+    # Evitar duplicados consecutivos
+    ultima = db.query(models.BusquedaReciente).filter(
+        models.BusquedaReciente.user_id == current_user.id
+    ).order_by(models.BusquedaReciente.created_at.desc()).first()
+
+    if ultima and ultima.query.lower() == query.lower():
+        return {"message": "Búsqueda ya registrada"}
+
+    busqueda = models.BusquedaReciente(
+        user_id = current_user.id,
+        query   = query
+    )
+    db.add(busqueda)
+    db.commit()
+    db.refresh(busqueda)
+    return busqueda
+
+# ── Búsquedas: listar ─────────────────────────────────
+@router.get("/busquedas")
+def get_busquedas(
+    current_user: models.User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    busquedas = db.query(models.BusquedaReciente).filter(
+        models.BusquedaReciente.user_id == current_user.id
+    ).order_by(
+        models.BusquedaReciente.created_at.desc()
+    ).limit(10).all()
+    return busquedas
+
+# ── Búsquedas: limpiar historial ──────────────────────
+@router.delete("/busquedas")
+def clear_busquedas(
+    current_user: models.User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    db.query(models.BusquedaReciente).filter(
+        models.BusquedaReciente.user_id == current_user.id
+    ).delete()
+    db.commit()
+    return {"message": "Historial limpiado correctamente"}
